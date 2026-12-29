@@ -1,18 +1,38 @@
-name: build
-on: [push, workflow_dispatch]
+
+name: PapuX Ultimate Build
+
+on:
+  push:
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
-      - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: "9.2.1" }
-      - run: unzip -o '*.zip'
-      - run: gradle build
-        working-directory: ByPapuMC-Client
-      - uses: actions/upload-artifact@v4
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 21
+        uses: actions/setup-java@v4
         with:
-          name: mod
-          path: ByPapuMC-Client/build/libs/*.jar
+          distribution: temurin
+          java-version: 21
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.2.1"
+
+      - name: Extraer proyecto PapuX
+        run: unzip -o PapuX-Ultimate-2.1-Source.zip -d .
+
+      - name: Compilar PapuX Ultimate
+        run: gradle build
+        working-directory: PapuX-Ultimate-Rebuild
+
+      - name: Guardar JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: PapuX-Ultimate-2.1
+          path: PapuX-Ultimate-Rebuild/build/libs/*.jar
