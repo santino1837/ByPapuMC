@@ -25,7 +25,7 @@ jobs:
           gradle-version: "9.2.1"
 
       - name: Extraer proyecto PapuX
-        run: unzip -o PapuX-Ultimate-2.1-Fixed-Source.zip -d .
+        run: unzip -o PapuX-Ultimate-2.1-Fixed2-Source.zip -d .
 
       - name: Compilar PapuX Ultimate
         run: gradle build
